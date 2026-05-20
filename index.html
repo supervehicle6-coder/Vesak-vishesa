@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blessed Vesak - Premium Wishing Card</title>
+    <!-- Beautiful Google Fonts for Sinhala and Serif look -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Abhaya+Libre:wght@500;800&family=Noto+Sans+Sinhala:wght@300;500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* 1. Reset and Theme Variable Setup */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Noto Sans Sinhala', sans-serif;
+            background: linear-gradient(rgba(10, 8, 5, 0.75), rgba(15, 10, 5, 0.85)), 
+                        url('https://images.unsplash.com/photo-1542385381-4d37b6a44053?auto=format&fit=crop&q=80&w=1920') no-repeat center center/cover;
+            padding: 20px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* 2. Hanging CSS Vesak Lanterns (වෙසක් කූඩු) */
+        .lantern-container {
+            position: absolute;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .vesak-lantern {
+            position: absolute;
+            top: -20px;
+            width: 80px;
+            height: 180px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            animation: sway 6s ease-in-out infinite alternate;
+            transform-origin: top center;
+        }
+
+        .vesak-lantern.left {
+            left: 8%;
+            animation-delay: 0s;
+        }
+
+        .vesak-lantern.right {
+            right: 8%;
+            animation-delay: 1.5s;
+        }
+
+        /* Thread of the lantern */
+        .lantern-thread {
+            width: 2px;
+            height: 60px;
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        /* Main structure of the Vesak lantern (octagon style) */
+        .lantern-body {
+            width: 60px;
+            height: 60px;
+            background: rgba(255, 198, 10, 0.4);
+            border: 2px solid rgba(255, 198, 10, 0.8);
+            transform: rotate(45deg);
+            box-shadow: 0 0 35px rgba(255, 198, 10, 0.7);
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .lantern-body::after {
+            content: '';
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 90, 0, 0.5);
+            border: 1px solid rgba(255, 90, 0, 0.8);
+            transform: rotate(10deg);
+        }
+
+        /* Tassels hanging down from lantern (රැලි) */
+        .tassel-group {
+            display: flex;
+            gap: 4px;
+            position: absolute;
+            bottom: -5px;
+            transform: rotate(-45deg);
+        }
+
+        .tassel {
+            width: 6px;
+            height: 45px;
+            background: linear-gradient(to bottom, #ffc60a, rgba(255, 255, 255, 0));
+            border-radius: 3px;
+            animation: flutter 1s ease-in-out infinite alternate;
+        }
+
+        .tassel:nth-child(2) {
+            height: 55px;
+            background: linear-gradient(to bottom, #ff5a00, rgba(255, 255, 255, 0));
+            animation-delay: 0.2s;
+        }
+
+        .tassel:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        /* Swaying animation for lanterns */
+        @keyframes sway {
+            0% { transform: rotate(-5deg); }
+            100% { transform: rotate(5deg); }
+        }
+
+        @keyframes flutter {
+            0% { transform: scaleY(0.9); }
+            100% { transform: scaleY(1.1); }
+        }
+
+        /* 3. Floating Light Particles (Serene Atmosphere) */
+        .particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .particle {
+            position: absolute;
+            background: rgba(255, 220, 100, 0.35);
+            border-radius: 50%;
+            animation: floatUp 12s infinite linear;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(110vh) scale(0.8); opacity: 0; }
+            50% { opacity: 0.8; }
+            100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+        }
+
+        /* 4. Glassmorphism Card (විනිවිද පෙනෙන කාඩ්පත) */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 28px;
+            padding: 40px 30px;
+            width: 100%;
+            max-width: 480px;
+            text-align: center;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.4), 
+                        inset 0 0 25px rgba(255, 255, 255, 0.05);
+            color: #ffffff;
+            z-index: 5;
+            position: relative;
+        }
+
+        /* 5. Oil Lamp (මැටි පහන) Graphic on Card */
+        .lamp-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .lamp-clay {
+            width: 80px;
+            height: 35px;
+            background: linear-gradient(to bottom, #d35400, #a04000);
+            border-radius: 10px 10px 50px 50px;
+            position: relative;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Flame of the Lamp */
+        .flame {
+            width: 18px;
+            height: 38px;
+            background: linear-gradient(to top, #ff3d00, #ffb300, #fff700);
+            border-radius: 50% 50% 20% 20% / 60% 60% 40% 40%;
+            position: absolute;
+            top: -34px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: flicker 1.5s infinite alternate;
+            transform-origin: bottom center;
+            filter: drop-shadow(0 0 12px rgba(255, 179, 0, 0.9));
+        }
+
+        @keyframes flicker {
+            0% { transform: translateX(-50%) rotate(-2deg) scaleX(0.95); }
+            50% { transform: translateX(-50%) rotate(3deg) scaleY(1.05); }
+            100% { transform: translateX(-50%) rotate(-1deg) scaleX(1.05); }
+        }
+
+        /* 6. Typography */
+        .wish-from {
+            font-size: 1rem;
+            color: #ffd875;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+
+        .sender-display {
+            font-family: 'Abhaya Libre', serif;
+            font-size: 1.9rem;
+            font-weight: 800;
+            color: #ffffff;
+            margin-bottom: 25px;
+            text-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+        }
+
+        .vesak-heading {
+            font-family: 'Abhaya Libre', serif;
+            font-size: 2.3rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #fff 40%, #ffd875 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 15px;
+        }
+
+        .wishes-body {
+            font-size: 1.05rem;
+            line-height: 1.8;
+            color: #e5e5e5;
+            margin-bottom: 30px;
+            font-weight: 300;
+        }
+
+        /* 7. Interactive Controls */
+        .audio-control-btn {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+            margin-bottom: 30px;
+        }
+
+        .audio-control-btn:hover {
+            background: rgba(255, 216, 117, 0.2);
+            border-color: #ffd875;
+        }
+
+        .audio-pulse {
+            width: 10px;
+            height: 10px;
+            background: #ffd875;
+            border-radius: 50%;
+        }
+
+        .audio-pulse.playing {
+            animation: pulse-ring 1.2s infinite;
+        }
+
+        @keyframes pulse-ring {
+            0% { transform: scale(0.8); opacity: 0.5; }
+            50% { transform: scale(1.3); opacity: 1; }
+            100% { transform: scale(0.8); opacity: 0.5; }
+        }
+
+        /* 8. Creator Dynamic Input Panel */
+        .creator-panel {
+            border-top: 1px solid rgba(255, 255, 255, 0.15);
+            padding-top: 25px;
+            margin-bottom: 25px;
+        }
+
+        .panel-desc {
+            font-size: 0.85rem;
+            color: #b0b0b0;
+            margin-bottom: 12px;
+        }
+
+        .input-form {
+            display: flex;
+            gap: 8px;
+            max-width: 340px;
+            margin: 0 auto;
+        }
+
+        .input-field {
+            flex: 1;
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 10px 14px;
+            border-radius: 12px;
+            color: #fff;
+            font-size: 0.9rem;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        .input-field:focus {
+            border-color: #ffd875;
+            box-shadow: 0 0 10px rgba(255, 216, 117, 0.2);
+        }
+
+        .create-btn {
+            background: #ffd875;
+            color: #1a1005;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .create-btn:hover {
+            background: #ffe39a;
+            transform: translateY(-1px);
+        }
+
+        /* 9. Share Buttons */
+        .sharing-wrap {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .btn-share {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 10px 20px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #fff;
+            transition: all 0.2s;
+        }
+
+        .btn-share:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-wa {
+            background-color: #25D366;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
+        }
+
+        .btn-fb {
+            background-color: #1877F2;
+            box-shadow: 0 4px 15px rgba(24, 119, 242, 0.3);
+        }
+
+        /* Custom Toast Notification */
+        .popup-toast {
+            position: fixed;
+            bottom: 30px;
+            background: rgba(0, 0, 0, 0.85);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: #ffffff;
+            padding: 12px 24px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.3s;
+            pointer-events: none;
+            z-index: 1000;
+        }
+
+        .popup-toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Hanging Vesak Lanterns Left and Right -->
+    <div class="lantern-container">
+        <div class="vesak-lantern left">
+            <div class="lantern-thread"></div>
+            <div class="lantern-body"></div>
+            <div class="tassel-group">
+                <div class="tassel"></div>
+                <div class="tassel"></div>
+                <div class="tassel"></div>
+            </div>
+        </div>
+        <div class="vesak-lantern right">
+            <div class="lantern-thread"></div>
+            <div class="lantern-body"></div>
+            <div class="tassel-group">
+                <div class="tassel"></div>
+                <div class="tassel"></div>
+                <div class="tassel"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Background Serene Floating Lights -->
+    <div class="particles" id="particleContainer"></div>
+
+    <!-- Premium Glassmorphism Card -->
+    <div class="glass-card">
+        
+        <!-- Live Glowing Oil Lamp -->
+        <div class="lamp-container">
+            <div class="lamp-clay">
+                <div class="flame"></div>
+            </div>
+        </div>
+
+        <!-- Dynamic Sender Section -->
+        <div class="wish-from" id="prefixText">මේ වෙසක් සුබ පැතුම</div>
+        <div class="sender-display" id="senderNameDisplay">අසංක විසිනි</div>
+
+        <!-- Beautiful Greetings Content -->
+        <h1 class="vesak-heading">ශ්‍රී වෙසක් මංගල්‍යයක් වේවා!</h1>
+        <p class="wishes-body">
+            උතුම් වූ සම්බුදු තෙමඟුල නිමිත්තෙන් ඔබ සැමට සහ ඔබගේ පවුලේ සැමට සාමය, සතුට සහ පරම ශාන්තිය උදාවේවායි හදවතින්ම ප්‍රාර්ථනා කරමි!
+        </p>
+
+        <!-- Premium Music Control Button -->
+        <button class="audio-control-btn" id="audioToggleBtn">
+            <span class="audio-pulse" id="pulseIndicator"></span>
+            <span id="audioStatusLabel">පසුබිම් සංගීතය On කරන්න</span>
+        </button>
+
+        <!-- Interactive Name Creator Panel -->
+        <div class="creator-panel">
+            <p class="panel-desc">ඔයාගේ නමින් වෙසක් සුබ පැතුම් පතක් හදාගන්න මෙතනට නම දාන්න:</p>
+            <div class="input-form">
+                <input type="text" id="visitorNameInput" class="input-field" placeholder="ඔයාගේ නම මෙතන ලියන්න..." maxlength="20">
+                <button class="create-btn" onclick="buildAndCopyLink()">හදන්න</button>
+            </div>
+        </div>
+
+        <!-- Direct Instant Social Share Buttons -->
+        <div class="sharing-wrap">
+            <a href="#" id="shareWhatsAppBtn" class="btn-share btn-wa" target="_blank">WhatsApp</a>
+            <a href="#" id="shareFacebookBtn" class="btn-share btn-fb" target="_blank">Facebook</a>
+        </div>
+    </div>
+
+    <!-- Calm Serene Buddhist Background Music Track -->
+    <audio id="buddhistSymphony" loop src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3"></audio>
+
+    <!-- Interactive Copied Alert -->
+    <div class="popup-toast" id="clipboardAlert">ලින්ක් එක සෑදී Copy කරගත්තා! දැන් Share කරන්න.</div>
+
+    <script>
+        // Generate Floating Serene Particles dynamically
+        const particleContainer = document.getElementById('particleContainer');
+        for (let i = 0; i < 15; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.width = Math.random() * 8 + 4 + 'px';
+            particle.style.height = particle.style.width;
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 8 + 's';
+            particle.style.animationDuration = Math.random() * 6 + 10 + 's';
+            particleContainer.appendChild(particle);
+        }
+
+        // Initialize and Update Dynamic Card Text based on URL Parameters
+        const urlParams = new URLSearchParams(window.location.search);
+        const nameParam = urlParams.get('name');
+        const prefixDisplay = document.getElementById('prefixText');
+        const nameDisplay = document.getElementById('senderNameDisplay');
+
+        if (nameParam && nameParam.trim() !== "") {
+            const cleanedName = decodeURIComponent(nameParam);
+            prefixDisplay.innerText = "මෙන්න මෙයාගෙන්:";
+            nameDisplay.innerText = cleanedName + " විසිනි";
+        } else {
+            // Default elegant values if no name is shared in the link yet
+            prefixDisplay.innerText = "මේ වෙසක් සුබ පැතුම";
+            nameDisplay.innerText = "ඔබ වෙනුවෙනි";
+        }
+
+        // Audio Toggle Setup
+        const audioTrack = document.getElementById('buddhistSymphony');
+        const audioBtn = document.getElementById('audioToggleBtn');
+        const pulseIndicator = document.getElementById('pulseIndicator');
+        const audioStatusLabel = document.getElementById('audioStatusLabel');
+
+        audioBtn.addEventListener('click', () => {
+            if (audioTrack.paused) {
+                audioTrack.play().catch(e => console.log("Audio activation requires user interaction"));
+                audioStatusLabel.innerText = "පසුබිම් සංගීතය Off කරන්න";
+                pulseIndicator.classList.add('playing');
+            } else {
+                audioTrack.pause();
+                audioStatusLabel.innerText = "පසුබිම් සංගීතය On කරන්න";
+                pulseIndicator.classList.remove('playing');
+            }
+        });
+
+        // Generate Custom Sharing Link with direct URL updates
+        function buildAndCopyLink() {
+            const inputVal = document.getElementById('visitorNameInput').value.trim();
+            if (inputVal === "") {
+                alert("කරුණාකර සුබ පැතුම් පත සාදාගැනීමට ඔයාගේ නම ඇතුළත් කරන්න.");
+                return;
+            }
+
+            // Dynamically change card's display state instantly so the user sees their updated card
+            prefixDisplay.innerText = "මෙන්න මෙයාගෙන්:";
+            nameDisplay.innerText = inputVal + " විසිනි";
+
+            // Generate URL with the clean new query param
+            const originUrl = window.location.href.split('?')[0];
+            const customizedUrl = `${originUrl}?name=${encodeURIComponent(inputVal)}`;
+
+            // Copy to Clipboard
+            navigator.clipboard.writeText(customizedUrl).then(() => {
+                showToastNotification();
+                refreshShareChannels(customizedUrl, inputVal);
+            }).catch(err => {
+                console.error("Failed to copy automatically: ", err);
+            });
+        }
+
+        // Realtime sharing values updating function
+        function refreshShareChannels(activeUrl, name) {
+            const encodedUrl = encodeURIComponent(activeUrl);
+            const shareTitle = `මේ වෙසක් සුභ පැතුම ${name} ගෙන්. ඔබටත් උතුම් වෙසක් මංගල්‍යයක් වේවා! ලින්ක් එක බලන්න: `;
+            const encodedText = encodeURIComponent(shareTitle);
+
+            document.getElementById('shareWhatsAppBtn').href = `https://api.whatsapp.com/send?text=${encodedText}${encodedUrl}`;
+            document.getElementById('shareFacebookBtn').href = `https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`;
+        }
+
+        // Toast feedback trigger
+        function showToastNotification() {
+            const alertBox = document.getElementById('clipboardAlert');
+            alertBox.classList.add('show');
+            setTimeout(() => {
+                alertBox.classList.remove('show');
+            }, 4000);
+        }
+
+        // On document load, initialize active link's social shares using default name if available
+        const currentName = nameParam ? decodeURIComponent(nameParam) : "ඔබ වෙනුවෙන්";
+        refreshShareChannels(window.location.href, currentName);
+    </script>
+</body>
+</html>
